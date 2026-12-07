@@ -1202,7 +1202,19 @@ function renderBirthdays(){
 // ── ABSENCES ──────────────────────────────────────────────────────────────
 let DB = null;
 let isAdmin = false;
-const _GESTORES = ['Bianca Castro da Rocha'];
+const _GESTORES = [
+  'Bianca Castro da Rocha',
+  'David Alves da Silva',
+  'Renata Braz Garritano',
+  'Flávio Ferreira Costa',
+  'Thiago Santiago Silva',
+  'Jonathan de Almeida Alvarenga',
+  'Robertson Moura Romano',
+  'Jorge Alexandre de Souza Santos Buso',
+  'Maurício Boucas Velloso Case',
+  'Alan Dias Limão',
+  'Aline Perdigão das Neves Ferreira',
+];
 function _isGestor(me){ return !!(me && _GESTORES.includes(me.name)); }
 let absCalYear = new Date().getFullYear();
 let absCalMonth = new Date().getMonth();
@@ -2011,13 +2023,22 @@ function renderHeader(){
 
 // ── MEU PERFIL ────────────────────────────────────────────────────────────
 function findManager(empName){
-  function walk(node,parentName){
-    if(node.n===empName) return parentName;
-    for(const c of (node.ch||[])){ const r=walk(c,node.n); if(r!==undefined) return r; }
+  // Walk the tree tracking the nearest gerente ancestor seen so far
+  function walk(node, gerenteAncestor){
+    const cargo = (node.c||'').toLowerCase();
+    const isVaga = node.n === 'Vaga';
+    const isGhostNode = node.ghost === true;
+    const isGerente = !isVaga && !isGhostNode && cargo.includes('gerente');
+    const myGerente = isGerente ? node.n : gerenteAncestor;
+    if(node.n === empName) return myGerente;
+    for(const ch of (node.ch||[])){
+      const r = walk(ch, myGerente);
+      if(r !== undefined) return r;
+    }
     return undefined;
   }
-  const r=walk(_OR_BASE,null);
-  return (r!==undefined&&r!==null)?r:null;
+  const r = walk(_OR_BASE, null);
+  return (r !== undefined && r !== null) ? r : null;
 }
 
 function renderMeuPerfil(){
