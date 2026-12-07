@@ -2023,8 +2023,8 @@ function renderHeader(){
 
 // ── MEU PERFIL ────────────────────────────────────────────────────────────
 function findManager(empName){
-  // Walk the tree tracking the nearest gerente ancestor seen so far
-  function walk(node, gerenteAncestor){
+  // First pass: find nearest ancestor with "gerente" in the cargo title
+  function walkByTitle(node, gerenteAncestor){
     const cargo = (node.c||'').toLowerCase();
     const isVaga = node.n === 'Vaga';
     const isGhostNode = node.ghost === true;
@@ -2032,13 +2032,29 @@ function findManager(empName){
     const myGerente = isGerente ? node.n : gerenteAncestor;
     if(node.n === empName) return myGerente;
     for(const ch of (node.ch||[])){
-      const r = walk(ch, myGerente);
+      const r = walkByTitle(ch, myGerente);
       if(r !== undefined) return r;
     }
     return undefined;
   }
-  const r = walk(_OR_BASE, null);
-  return (r !== undefined && r !== null) ? r : null;
+  const r1 = walkByTitle(_OR_BASE, null);
+  if(r1 !== undefined && r1 !== null) return r1;
+
+  // Second pass: fallback to nearest ancestor who is in _GESTORES (acting managers, e.g. Bianca for GGC)
+  function walkByGestores(node, gestorAncestor){
+    const isVaga = node.n === 'Vaga';
+    const isGhostNode = node.ghost === true;
+    const isGestor = !isVaga && !isGhostNode && _GESTORES.includes(node.n);
+    const myGestor = isGestor ? node.n : gestorAncestor;
+    if(node.n === empName) return myGestor;
+    for(const ch of (node.ch||[])){
+      const r = walkByGestores(ch, myGestor);
+      if(r !== undefined) return r;
+    }
+    return undefined;
+  }
+  const r2 = walkByGestores(_OR_BASE, null);
+  return (r2 !== undefined && r2 !== null) ? r2 : null;
 }
 
 function renderMeuPerfil(){
