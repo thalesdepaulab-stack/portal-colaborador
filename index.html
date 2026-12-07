@@ -786,7 +786,7 @@ const WDS = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 // ── PROFILE ───────────────────────────────────────────────────────────────
 let ME = null;
 function loadProfile(){ try{ const s=localStorage.getItem('portal_rh_me'); if(s) ME=EMPLOYEES.find(e=>e.name===s)||null; }catch(e){} }
-function saveProfile(n){ try{ localStorage.setItem('portal_rh_me',n); }catch(e){} ME=EMPLOYEES.find(e=>e.name===n)||null; }
+function saveProfile(n){ try{ localStorage.setItem('portal_rh_me',n); }catch(e){} ME=EMPLOYEES.find(e=>e.name===n)||null; isAdmin=_isGestor(ME); }
 
 // ── DATA ──────────────────────────────────────────────────────────────────
 let EMPLOYEES = [
@@ -1201,6 +1201,8 @@ function renderBirthdays(){
 // ── ABSENCES ──────────────────────────────────────────────────────────────
 let DB = null;
 let isAdmin = false;
+const _GESTORES = ['Bianca Castro da Rocha'];
+function _isGestor(me){ return !!(me && _GESTORES.includes(me.name)); }
 let absCalYear = new Date().getFullYear();
 let absCalMonth = new Date().getMonth();
 let absSel1 = null;
@@ -1212,7 +1214,7 @@ async function initDb(){
     const FIREBASE_CONFIG={apiKey:"AIzaSyDgEivknO4yo9NTPQ0dP5WAX7t2J2V02J4",authDomain:"portal-ggc.firebaseapp.com",projectId:"portal-ggc",storageBucket:"portal-ggc.firebasestorage.app",messagingSenderId:"1096946131047",appId:"1:1096946131047:web:e652de469160835f9274c2"};
     if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     DB = firebase.firestore();
-    isAdmin = false;
+    isAdmin = _isGestor(ME);
   } catch(e){ DB=null; console.error('Firebase init:',e); }
 }
 
@@ -1524,7 +1526,14 @@ function renderAbsItem(a){
   const datesStr=a.startDate===a.endDate?fmtD(sd):`${fmtD(sd)} → ${fmtD(ed)}`;
   const statusMap={pendente:'Pendente',aprovado:'Aprovado',reprovado:'Reprovado'};
   const adminRow = isAdmin ? `<div class="abs-admin-name">${a.employeeName} · ${a.dept}</div>` : '';
-  return `<div class="abs-item">
+  const eid = (a.id||'').replace(/'/g,"\\'");
+  const acoesRow = (isAdmin && a.status==='pendente' && a.id)
+    ? `<div style="display:flex;gap:6px;margin-top:8px">
+        <button onclick="aprovarAusenciaPortal('${eid}','aprovado')" style="flex:1;padding:5px 0;border:1px solid #16a34a;border-radius:6px;background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;cursor:pointer">✓ Aprovar</button>
+        <button onclick="aprovarAusenciaPortal('${eid}','reprovado')" style="flex:1;padding:5px 0;border:1px solid #dc2626;border-radius:6px;background:#fee2e2;color:#dc2626;font-size:11px;font-weight:700;cursor:pointer">✗ Reprovar</button>
+      </div>`
+    : '';
+  return `<div class="abs-item" style="${isAdmin?'flex-wrap:wrap;':''}">
     <div class="abs-icon" style="background:${t.bg}">${t.icon}</div>
     <div class="abs-info">
       ${adminRow}
@@ -1538,7 +1547,19 @@ function renderAbsItem(a){
         :`<div class="abs-days">${days} dia${days>1?'s':''}</div>`}
       <span class="status-badge status-${a.status}">${statusMap[a.status]||a.status}</span>
     </div>
+    ${acoesRow?`<div style="width:100%;padding:0 4px 4px">${acoesRow}</div>`:''}
   </div>`;
+}
+
+function aprovarAusenciaPortal(id, status){
+  if(!DB||!id) return;
+  DB.collection('ausencias').doc(id).update({status:status})
+    .then(function(){
+      const msg = status==='aprovado' ? '✓ Ausência aprovada' : '✓ Ausência reprovada';
+      const info = document.getElementById('abs-info');
+      if(info){ info.textContent=msg; setTimeout(()=>{ if(document.getElementById('abs-info')) document.getElementById('abs-info').textContent=''; },2500); }
+    })
+    .catch(function(e){ console.error('Erro ao atualizar ausência:',e); });
 }
 
 // ── ORGANIZATION ──────────────────────────────────────────────────────────
