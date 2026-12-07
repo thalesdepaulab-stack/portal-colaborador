@@ -323,8 +323,8 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
 .org-ceo-card{min-width:170px;background:var(--header);border-color:rgba(255,255,255,.1)!important;box-shadow:0 2px 14px rgba(0,0,0,.22)}
 .org-ceo-card .org-nm{color:#e8eaf0;font-size:12.5px}
 .org-ceo-card .org-cg,.org-ceo-card .org-tog{color:rgba(255,255,255,.55)}
-.org-dir-card{border-top-width:6px!important;min-width:170px;box-shadow:0 1px 6px rgba(0,0,0,.09);background:rgba(232,104,32,.06)}
-.org-mgr-card{border-top-width:4px!important;background:rgba(37,99,235,.05)}
+.org-dir-card{border-top-width:6px!important;min-width:170px;box-shadow:0 1px 6px rgba(0,0,0,.09)}
+.org-mgr-card{border-top-width:4px!important}
 .org-ghost-card{min-width:1px!important;max-width:1px!important;width:1px!important;height:1px!important;padding:0!important;border:none!important;background:transparent!important;opacity:0!important;cursor:default!important;pointer-events:none;overflow:hidden;flex-shrink:0}
 .org-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;letter-spacing:-.5px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
 .org-nm{font-size:11.5px;font-weight:700;color:var(--fg);line-height:1.35;margin-bottom:2px}
@@ -966,8 +966,8 @@ const _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabi
       {id:'p64',n:'Eric Natan Balbino de Araujo',c:'Especialista de Marketing',a:'mkt'},
       {id:'p65',n:'Luan de Jesus Scanferla Sa',c:'Especialista de Marketing',a:'mkt'},
       {id:'p66',n:'Gabriela Prado',c:'Especialista de Marketing',a:'mkt'},
-      {id:'p67',n:'Fernando Gabriel Silva do Nascimento',c:'Social Media',a:'mkt'}]},
-    {id:'p58',n:'Lucas da Silva Rodrigues Pinho',c:'Coordenador de Performance',a:'mkt'}]},
+      {id:'p67',n:'Fernando Gabriel Silva do Nascimento',c:'Social Media',a:'mkt'},
+      {id:'p58',n:'Lucas da Silva Rodrigues Pinho',c:'Coordenador de Performance',a:'mkt'}]}]},
   {id:'p42',n:'Caroline Souza Machado',c:'Diretora Comercial',a:'com',dir:true},
   {id:'p63',n:'Vaga',c:'Gerente de GGC',a:'gcg',ch:[
     {id:'p52',n:'Bianca Castro da Rocha',c:'Analista de GGC',a:'gcg',ch:[
@@ -1627,11 +1627,11 @@ function _pBuild(node,d){
   const isMe=!!(ME&&node.n===ME.name);
   const isDir=!!node.dir;
   const isMgr=!isDir&&d>1&&hasK&&!node.ghost;
-  const borderCol=isDir?'var(--accent)':isMgr?'#2563eb':col;
+  const borderCol=col;
   const wrap=document.createElement('div');wrap.className='org-node-wrap';
   const card=document.createElement('div');
   card.className='org-card'+(d===0?' org-root-card':(d===1?' org-ceo-card':''))+(isDir?' org-dir-card':'')+(isMgr?' org-mgr-card':'')+(node.ghost?' org-ghost-card':'')+(isMe?' me-card':'');
-  card.style.borderTopColor=borderCol;card.dataset.nid=node.id;
+  card.style.borderTopColor=borderCol;if(isDir||isMgr)card.style.background=col+'15';card.dataset.nid=node.id;
   if(!node.ghost){
     const _avBg=d===0?'rgba(255,255,255,.25)':borderCol;
     card.innerHTML=`<div style="display:flex;align-items:center;gap:6px"><div class="org-av" style="background:${_avBg}">${_orgInitials(node.n)}</div><div style="flex:1;min-width:0"><div class="org-nm">${node.n}${isMe?'<span class="me-tag-inline">você</span>':''}</div><div class="org-cg">${node.c}</div>${hasK?`<div class="org-tog" data-tog="1">${coll?'▶ +'+_pCnt(node):'▾'}</div>`:''}</div></div>`;
