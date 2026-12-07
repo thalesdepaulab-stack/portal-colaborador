@@ -777,6 +777,7 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
 const EMAILJS_PUBLIC_KEY  = 'VjJ7VOk26XZyaplfG';
 const EMAILJS_SERVICE_ID  = 'service_88o4a8m';
 const EMAILJS_TEMPLATE_ID = 'template_y1o1yri';
+const EMAILJS_APPROVAL_TEMPLATE_ID = 'template_approval'; // ← será atualizado após criar o template
 const EMAILJS_TEST_EMAIL  = '';
 
 const TODAY = new Date();
@@ -1243,6 +1244,36 @@ async function sendAbsenceEmail(absence){
   }catch(e){ console.warn('EmailJS erro:',e); }
 }
 
+async function sendApprovalEmail(absence, status){
+  if(!EMAILJS_PUBLIC_KEY||EMAILJS_PUBLIC_KEY==='SUA_PUBLIC_KEY') return;
+  if(!EMAILJS_APPROVAL_TEMPLATE_ID||EMAILJS_APPROVAL_TEMPLATE_ID==='template_approval') return;
+  try{
+    const empEmail=(PROFILE_DATA[absence.employeeName]||{}).email||generateEmail(absence.employeeName);
+    if(!empEmail) return;
+    emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+    const p2=n=>String(n).padStart(2,'0');
+    const fmtDate=s=>{ try{ const [y,m,d]=s.split('-'); return `${p2(d)}/${p2(m)}/${y}`; }catch(e){return s;} };
+    const days=daysBetween(absence.startDate,absence.endDate);
+    const statusLabel=status==='aprovado'?'✅ aprovada':'❌ reprovada';
+    const hoursInfo=absence.totalHours?`${absence.startTime} → ${absence.endTime} (${absence.totalHours})`:`${days} dia${days>1?'s':''}`;
+    const firstName=(absence.employeeName||'').split(' ')[0];
+    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_APPROVAL_TEMPLATE_ID,{
+      to_email:empEmail,
+      to_name:firstName,
+      employee_name:absence.employeeName,
+      employee_dept:absence.dept,
+      absence_type:(ABS_TYPES[absence.type]||{label:absence.type}).label,
+      start_date:fmtDate(absence.startDate),
+      end_date:fmtDate(absence.endDate),
+      hours_info:hoursInfo,
+      status_label:statusLabel,
+      reason:absence.reason||'Não informado',
+      approver_name:ME?ME.name:'RH GGC',
+      portal_url:'https://portal-colaborador-sage.vercel.app'
+    });
+  }catch(e){ console.warn('EmailJS approval erro:',e); }
+}
+
 function renderAbsences(){
   const c=document.getElementById('abs-content');
   if(!ME){ c.innerHTML=`<div class="abs-no-db" style="padding:30px 20px"><div style="font-size:32px;margin-bottom:8px">👤</div><div>Selecione seu perfil para registrar ausências.</div></div>`; return; }
@@ -1553,13 +1584,15 @@ function renderAbsItem(a){
 
 function aprovarAusenciaPortal(id, status){
   if(!DB||!id) return;
-  DB.collection('ausencias').doc(id).update({status:status})
-    .then(function(){
+  DB.collection('ausencias').doc(id).get().then(function(snap){
+    const absence = snap.exists ? Object.assign({id:snap.id}, snap.data()) : null;
+    return DB.collection('ausencias').doc(id).update({status:status}).then(function(){
       const msg = status==='aprovado' ? '✓ Ausência aprovada' : '✓ Ausência reprovada';
       const info = document.getElementById('abs-info');
       if(info){ info.textContent=msg; setTimeout(()=>{ if(document.getElementById('abs-info')) document.getElementById('abs-info').textContent=''; },2500); }
-    })
-    .catch(function(e){ console.error('Erro ao atualizar ausência:',e); });
+      if(absence) sendApprovalEmail(absence, status);
+    });
+  }).catch(function(e){ console.error('Erro ao atualizar ausência:',e); });
 }
 
 // ── ORGANIZATION ──────────────────────────────────────────────────────────
