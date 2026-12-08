@@ -1056,6 +1056,13 @@ const _PHOTOS = {
 
 function findInTree(node,name){if(node.n===name)return node;if(!node.ch)return null;for(const ch of node.ch){const f=findInTree(ch,name);if(f)return f;}return null;}
 function findParentInTree(node,name,par=null){if(node.n===name)return par;if(!node.ch)return null;for(const ch of node.ch){const f=findParentInTree(ch,name,node);if(f!==null)return f;}return null;}
+// Retorna todos os colaboradores ativos segundo _OR_BASE (exclui ghosts e vagas)
+function _activeEmployees(){
+  const names=[];
+  function walk(node){if(!node.ghost&&node.n!=='Vaga')names.push(node.n);(node.ch||[]).forEach(walk);}
+  walk(_OR_BASE);
+  return names.map(n=>EMPLOYEES.find(e=>e.name===n)||{name:n,dept:AREA_DEPT[findInTree(_OR_BASE,n)?.a]||'',cargo:findInTree(_OR_BASE,n)?.c||'',birth:null});
+}
 function getAllTreeNodes(node){const ns=[node];if(node.ch)node.ch.forEach(ch=>ns.push(...getAllTreeNodes(ch)));return ns;}
 function isAncestorOf(ancestor,targetName){return !!findInTree(ancestor,targetName);}
 // Cores das áreas — iguais ao GGC+ dashboard
@@ -1743,8 +1750,8 @@ function renderMinhaEquipe(){
   const myNode=findInTree(_OR_BASE,ME.name);
 
   if(!myNode){
-    // Fallback: group by dept
-    const team=EMPLOYEES.filter(e=>e.dept===ME.dept);
+    // Fallback: group by dept (filtrado por ativos no organograma)
+    const team=_activeEmployees().filter(e=>e.dept===ME.dept);
     c.innerHTML=`<div style="padding:12px 16px 4px"><div style="font-size:13px;color:var(--fg2)">Área <strong style="color:var(--fg)">${ME.dept}</strong> · ${team.length} pessoas</div></div><div class="people-grid">${team.map(p=>personCard(p)).join('')}</div>`;
     return;
   }
@@ -1806,10 +1813,11 @@ function renderMinhaEquipe(){
 function renderTodos(){
   const c=document.getElementById('sub-todos');
   c.innerHTML=`<div class="people-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="todos-search" placeholder="Buscar por nome ou departamento…"></div><div class="people-grid" id="todos-grid"></div>`;
-  renderTodosGrid(EMPLOYEES);
+  const all=_activeEmployees();
+  renderTodosGrid(all);
   document.getElementById('todos-search').addEventListener('input',function(){
     const q=this.value.toLowerCase();
-    renderTodosGrid(EMPLOYEES.filter(e=>e.name.toLowerCase().includes(q)||e.dept.toLowerCase().includes(q)));
+    renderTodosGrid(all.filter(e=>e.name.toLowerCase().includes(q)||(e.dept||'').toLowerCase().includes(q)));
   });
 }
 
