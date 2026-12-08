@@ -1607,6 +1607,7 @@ async function submitAbsence(){
     const totalHours=isPartial&&startTime&&endTime?calcHours(startTime,endTime):null;
     const absData={
       id,employeeName:ME.name,dept:ME.dept,
+      employeeEmail:(PROFILE_DATA[ME.name]||{}).email||generateEmail(ME.name),
       type:document.getElementById('abs-type').value,
       startDate:s,endDate:e,
       reason:(document.getElementById('abs-reason')||{value:''}).value.trim(),
