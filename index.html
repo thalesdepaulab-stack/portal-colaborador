@@ -1283,9 +1283,9 @@ function _listenVagaOv(){
 }
 function _listenOrgTree(){
   if(!DB)return;
-  DB.collection('orgChart').doc('tree').onSnapshot(snap=>{
+  DB.collection('ausencias').doc('_org_tree').onSnapshot(snap=>{
     if(snap.exists&&snap.data().tree){_OR_BASE=snap.data().tree;_renderOrgTree();}
-  },err=>console.warn('orgChart listen:',err));
+  },err=>console.warn('orgTree listen:',err));
 }
 function _setVagaOvSync(n,c){
   _setVagaOv(n,c);
