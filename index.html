@@ -1709,8 +1709,8 @@ function _pBuild(node,d){
         btn.addEventListener('click',e=>{e.stopPropagation();_showDemit(node.id,node.n,node.c);});
         card.appendChild(btn);
       }
-    } else if(hasK){
-      card.onclick=()=>{_pOrgC[node.id]=!coll;_renderOrgTree();};
+    } else {
+      if(hasK) card.onclick=()=>{_pOrgC[node.id]=!coll;_renderOrgTree();};
       if(_isOrgAdmin(ME)&&isOv&&d>0){
         const btn=document.createElement('button');btn.className='org-revive-btn';btn.title='Restaurar pessoa';btn.textContent='+';
         btn.addEventListener('click',e=>{e.stopPropagation();_doRevive(node.id);});
