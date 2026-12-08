@@ -1346,7 +1346,7 @@ async function sendAbsenceEmail(absence){
       portal_url:'https://portal-colaborador-sage.vercel.app'
     };
     await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:managerEmail,to_name:managerName},absParams));
-    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:'ggc@grupoimpettus.com.br',to_name:'RH GGC'},absParams));
+    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:'ggc@grupoimpettus.com.br',to_name:'GGC'},absParams));
   }catch(e){ console.warn('EmailJS erro:',e); }
 }
 
