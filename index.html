@@ -12,7 +12,8 @@
   --radius:10px; --shadow:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
   --hol-bg:#d1fae5; --hol-fg:#065f46; --dl-bg:#fef3c7; --dl-fg:#92400e;
   --task-bg:#dbeafe; --task-fg:#1e40af;
-  --dot-h:#10b981; --dot-d:#f59e0b; --dot-t:#3b82f6;
+  --dot-h:#10b981; --dot-d:#f59e0b; --dot-t:#3b82f6; --dot-r:#8b5cf6;
+  --rec-bg:#ede9fe; --rec-fg:#5b21b6;
   --r-bg:#fff0f0; --r-fg:#c8252a; --g-bg:#edfaf2; --g-fg:#1a7a45;
   --o-bg:#fff5ea; --o-fg:#b94c00;
 }
@@ -24,7 +25,8 @@
   --shadow:0 1px 3px rgba(0,0,0,.3);
   --hol-bg:#064e3b; --hol-fg:#34d399; --dl-bg:#451a03; --dl-fg:#fbbf24;
   --task-bg:#1e3a5f; --task-fg:#60a5fa;
-  --dot-h:#34d399; --dot-d:#fbbf24; --dot-t:#60a5fa;
+  --dot-h:#34d399; --dot-d:#fbbf24; --dot-t:#60a5fa; --dot-r:#a78bfa;
+  --rec-bg:#2e1065; --rec-fg:#a78bfa;
   --r-bg:#2a1010; --r-fg:#f87171; --g-bg:#0a1f14; --g-fg:#4ade80;
   --o-bg:#261508; --o-fg:#fb923c;
 }}
@@ -36,7 +38,8 @@
   --shadow:0 1px 3px rgba(0,0,0,.3);
   --hol-bg:#064e3b; --hol-fg:#34d399; --dl-bg:#451a03; --dl-fg:#fbbf24;
   --task-bg:#1e3a5f; --task-fg:#60a5fa;
-  --dot-h:#34d399; --dot-d:#fbbf24; --dot-t:#60a5fa;
+  --dot-h:#34d399; --dot-d:#fbbf24; --dot-t:#60a5fa; --dot-r:#a78bfa;
+  --rec-bg:#2e1065; --rec-fg:#a78bfa;
   --r-bg:#2a1010; --r-fg:#f87171; --g-bg:#0a1f14; --g-fg:#4ade80;
   --o-bg:#261508; --o-fg:#fb923c;
 }
@@ -156,6 +159,7 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
 .dot.holiday{background:var(--dot-h)}
 .dot.deadline{background:var(--dot-d)}
 .dot.task{background:var(--dot-t)}
+.dot.recess{background:var(--dot-r)}
 .cal-day.today .dot{background:rgba(255,255,255,.65)}
 .cal-legend{display:flex;flex-wrap:wrap;gap:10px;padding:8px 20px 14px;border-top:1px solid var(--border)}
 .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--fg2)}
@@ -172,6 +176,7 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
 .evt-info{min-width:0}
 .evt-title{font-size:13px;font-weight:500;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge-hol{background:var(--hol-bg);color:var(--hol-fg)}
+.badge-rec{background:var(--rec-bg);color:var(--rec-fg)}
 .badge-dl{background:var(--dl-bg);color:var(--dl-fg)}
 .badge-task{background:var(--task-bg);color:var(--task-fg)}
 .badge-bday{background:var(--accent-s);color:var(--accent)}
@@ -658,6 +663,7 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
         <div class="cal-legend">
           <div class="leg-item"><span class="leg-dot" style="background:var(--accent)"></span>Aniversário</div>
           <div class="leg-item"><span class="leg-dot" style="background:var(--dot-h)"></span>Feriado</div>
+          <div class="leg-item"><span class="leg-dot" style="background:var(--dot-r)"></span>Recesso</div>
           <div class="leg-item"><span class="leg-dot" style="background:var(--dot-d)"></span>Prazo</div>
           <div class="leg-item"><span class="leg-dot" style="background:var(--dot-t)"></span>Tarefa</div>
         </div>
@@ -758,7 +764,7 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
       <div class="card-hd" style="padding-bottom:4px">
         <div class="card-title">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Aniversariantes
+          Aniversariantes <span id="bday-sidebar-month" style="font-weight:400;opacity:.6;font-size:11px"></span>
         </div>
       </div>
       <div id="bday-panel"></div>
@@ -816,7 +822,7 @@ let EMPLOYEES = [
   {name:"Samuel dos Santos Guilherme",          dept:"Operações",  birth:null,    cargo:"Consultor de Campo e Negócios"},
   {name:"Jonathan de Almeida Alvarenga",        dept:"Operações",  birth:null,    cargo:"Gerente de TI"},
   {name:"Douglas Gomes Rocha",                  dept:"Operações",  birth:null,    cargo:"Consultor de TI"},
-  {name:"Robertson Moura Romano",               dept:"Operações",  birth:null,    cargo:"Gerente de Tecnologia e BI"},
+  {name:"Robertson Moura Romano",               dept:"Operações",  birth:"09/12", cargo:"Gerente de Tecnologia e BI"},
   {name:"Rafael Souza da Costa Feitosa",        dept:"Operações",  birth:null,    cargo:"Analista de BI"},
   {name:"Leonardo Lopes dos Santos",            dept:"Operações",  birth:null,    cargo:"Analista de BI"},
   {name:"Jorge Alexandre de Souza Santos Buso", dept:"Operações",  birth:null,    cargo:"Gerente de Projetos"},
@@ -833,12 +839,12 @@ let EMPLOYEES = [
   {name:"Alexandre Gomes da Silva",             dept:"Marketing",  birth:null,    cargo:"Designer"},
   {name:"Carolina Ferreira Raposo",             dept:"Marketing",  birth:null,    cargo:"Especialista de Marketing Senior"},
   {name:"Caio Wilbert Marreiros Benites",       dept:"Marketing",  birth:"22/11", cargo:"Designer"},
-  {name:"Eric Natan Balbino de Araujo",          dept:"Marketing",  birth:null,    cargo:"Especialista de Marketing"},
+  {name:"Eric Natan Balbino de Araujo",          dept:"Marketing",  birth:"19/12", cargo:"Especialista de Marketing"},
   {name:"Luan de Jesus Scanferla Sa",            dept:"Marketing",  birth:null,    cargo:"Especialista de Marketing"},
   {name:"Gabriela Prado",                        dept:"Marketing",  birth:null,    cargo:"Especialista de Marketing"},
   {name:"Giuliana Camille Pitta Montellano",    dept:"Marketing",  birth:null,    cargo:"Assistente de Conteúdo"},
   {name:"Daniel Reich Falbo",                   dept:"Marketing",  birth:null,    cargo:"Social Media"},
-  {name:"Leonardo José Tavares Lino",           dept:"Marketing",  birth:"18/09", cargo:"Especialista de Marketing Senior"},
+  {name:"Leonardo José Tavares Lino",           dept:"Marketing",  birth:"23/12", cargo:"Especialista de Marketing Senior"},
   {name:"Lucas da Silva Rodrigues Pinho",       dept:"Marketing",  birth:null,    cargo:"Coordenador de Performance"},
   // Comercial
   {name:"Caroline Souza Machado",               dept:"Comercial",  birth:"04/06", cargo:"Diretora Comercial"},
@@ -853,7 +859,7 @@ let EMPLOYEES = [
   {name:"Bénédicte Bironke Oloude",             dept:"Financeiro", birth:null,    cargo:"Coordenadora Financeira"},
   {name:"Gabriel Schmidt",                      dept:"Financeiro", birth:null,    cargo:"Analista Financeiro"},
   {name:"Yhuri Henrique dos Santos Fernandes",  dept:"Financeiro", birth:null,    cargo:"Assistente Financeiro"},
-  {name:"Maithe Pacheco Soares",                dept:"Financeiro", birth:null,    cargo:"Analista Financeiro"},
+  {name:"Maithe Pacheco Soares",                dept:"Financeiro", birth:"04/12", cargo:"Analista Financeiro"},
   // Gerências diretas à CEO
   {name:"Renata Braz Garritano",                dept:"Executiva",  birth:null,    cargo:"Gerente de PMO"},
   {name:"Aline Perdigão das Neves Ferreira",    dept:"Executiva",  birth:"15/09", cargo:"Gerente Administrativo"},
@@ -1073,6 +1079,7 @@ const EVENTS = [
   {date:"20/11/2026",title:"Feriado — Consciência Negra",type:"holiday"},
   {date:"25/12/2026",title:"Feriado — Natal",type:"holiday"},
   {date:"01/01/2027",title:"Feriado — Ano Novo",type:"holiday"},
+  {dateStart:"21/12/2026",dateEnd:"04/01/2027",title:"Recesso de Fim de Ano",type:"recess"},
 ];
 
 const ABS_TYPES = {
@@ -1128,7 +1135,18 @@ function daysBetween(s,e){ return Math.round((new Date(e)-new Date(s))/86400000)
 let calY=TODAY.getFullYear(), calM=TODAY.getMonth()+1;
 function buildEventMap(year,month){
   const map={};
-  EVENTS.forEach(ev=>{ const d=parseEvtDate(ev.date); if(d.getFullYear()===year&&d.getMonth()+1===month){ const k=d.getDate(); if(!map[k]) map[k]=[]; map[k].push(ev.type); }});
+  EVENTS.forEach(ev=>{
+    if(ev.dateStart){
+      const s=parseEvtDate(ev.dateStart),e=parseEvtDate(ev.dateEnd);
+      for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){
+        if(d.getFullYear()===year&&d.getMonth()+1===month){
+          const k=d.getDate(); if(!map[k]) map[k]=[]; if(!map[k].includes(ev.type)) map[k].push(ev.type);
+        }
+      }
+    } else {
+      const d=parseEvtDate(ev.date); if(d.getFullYear()===year&&d.getMonth()+1===month){ const k=d.getDate(); if(!map[k]) map[k]=[]; map[k].push(ev.type); }
+    }
+  });
   EMPLOYEES.forEach(e=>{ if(!e.birth) return; const {day,month:m}=parseBirth(e.birth); if(m===month){ if(!map[day]) map[day]=[]; map[day].push('birthday'); }});
   return map;
 }
@@ -1156,15 +1174,25 @@ function renderCalendar(){
 // ── EVENTS ────────────────────────────────────────────────────────────────
 function renderEvents(){
   const c=document.getElementById('evts');
-  const monthHolidays=EVENTS
-    .filter(ev=>ev.type==='holiday')
-    .map(ev=>({...ev,dt:parseEvtDate(ev.date)}))
-    .filter(ev=>ev.dt.getFullYear()===calY&&ev.dt.getMonth()+1===calM)
-    .sort((a,b)=>a.dt-b.dt);
-  if(!monthHolidays.length){ c.innerHTML='<div class="empty">Nenhum feriado neste mês</div>'; return; }
   const tod=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());
-  c.innerHTML=monthHolidays.map(ev=>{ const d=ev.dt; const isT=d.toDateString()===tod.toDateString();
-    return `<div class="evt"><div class="evt-dc"><div class="evt-dn">${p2(d.getDate())}</div><div class="evt-dw">${isT?'hoje':WDS[d.getDay()]}</div></div><div class="evt-info"><div><span class="badge badge-hol">Feriado</span></div><div class="evt-title">${ev.title.replace(/^Feriado\s*[—-]\s*/,'')}</div></div></div>`;
+  const monthEvts=[];
+  EVENTS.forEach(ev=>{
+    if(ev.dateStart){
+      const s=parseEvtDate(ev.dateStart),e=parseEvtDate(ev.dateEnd);
+      const inMonth=(s.getFullYear()===calY&&s.getMonth()+1===calM)||(e.getFullYear()===calY&&e.getMonth()+1===calM)||(s<new Date(calY,calM-1,1)&&e>=new Date(calY,calM,0));
+      if(inMonth){ const dt=s.getFullYear()===calY&&s.getMonth()+1===calM?s:new Date(calY,calM-1,1); monthEvts.push({...ev,dt}); }
+    } else {
+      const dt=parseEvtDate(ev.date); if(dt.getFullYear()===calY&&dt.getMonth()+1===calM) monthEvts.push({...ev,dt});
+    }
+  });
+  monthEvts.sort((a,b)=>a.dt-b.dt);
+  if(!monthEvts.length){ c.innerHTML='<div class="empty">Nenhum evento neste mês</div>'; return; }
+  c.innerHTML=monthEvts.map(ev=>{
+    const d=ev.dt; const isT=d.toDateString()===tod.toDateString(); const isR=ev.type==='recess';
+    const badge=isR?'<span class="badge badge-rec">Recesso</span>':'<span class="badge badge-hol">Feriado</span>';
+    let title=ev.title.replace(/^(Feriado|Recesso)\s*[—-]\s*/,'');
+    if(isR&&ev.dateEnd){const e=parseEvtDate(ev.dateEnd);title+=` <span style="opacity:.6;font-size:11px">até ${p2(e.getDate())}/${p2(e.getMonth()+1)}</span>`;}
+    return `<div class="evt"><div class="evt-dc"><div class="evt-dn">${p2(d.getDate())}</div><div class="evt-dw">${isT?'hoje':WDS[d.getDay()]}</div></div><div class="evt-info"><div>${badge}</div><div class="evt-title">${title}</div></div></div>`;
   }).join('');
 }
 
@@ -1175,26 +1203,35 @@ function bItem(emp,isT){
 }
 function renderBirthdays(){
   const panel=document.getElementById('bday-panel');
-  const thisM=TODAY.getMonth()+1, nextM=thisM===12?1:thisM+1, todD=TODAY.getDate();
+  const thisM=calM, thisY=calY;
+  const mLabel=document.getElementById('bday-sidebar-month');
+  if(mLabel) mLabel.textContent=MONTHS[thisM-1]+(thisY!==TODAY.getFullYear()?' '+thisY:'');
+  const isCurMon=(thisM===TODAY.getMonth()+1&&thisY===TODAY.getFullYear());
+  const nextM=thisM===12?1:thisM+1, nextY=thisM===12?thisY+1:thisY;
+  const todD=TODAY.getDate();
   const birthEmps=EMPLOYEES.filter(e=>e.birth);
   let html='';
+  // Meu aniversário: só mostra se cair neste mês do calendário
   if(ME&&ME.birth){
-    const {day,month}=parseBirth(ME.birth); const du=daysUntil(day,month); const isMeB=(du===0);
-    html+=`<div class="sec-label">Meu aniversário</div><div class="my-bday-card"><div class="my-bday-av">${initials(ME.name)}</div><div class="my-bday-info"><div class="my-bday-name">${ME.name}</div><div class="my-bday-dept">${ME.dept}</div></div><div class="my-bday-dc">${isMeB?'<div style="font-size:26px">🎂</div>':`<div class="my-bday-date">${p2(day)}/${p2(month)}</div><div class="my-bday-cd">${countdownLabel(du)}</div>`}</div></div><div class="divider"></div>`;
+    const {day,month}=parseBirth(ME.birth);
+    if(month===thisM){ const du=daysUntil(day,month); const isMeB=(du===0);
+      html+=`<div class="sec-label">Meu aniversário</div><div class="my-bday-card"><div class="my-bday-av">${initials(ME.name)}</div><div class="my-bday-info"><div class="my-bday-name">${ME.name}</div><div class="my-bday-dept">${ME.dept}</div></div><div class="my-bday-dc">${isMeB?'<div style="font-size:26px">🎂</div>':`<div class="my-bday-date">${p2(day)}/${p2(month)}</div><div class="my-bday-cd">${countdownLabel(du)}</div>`}</div></div><div class="divider"></div>`;
+    }
   }
   const others=e=>!ME||e.name!==ME.name;
   const thisMB=birthEmps.filter(e=>others(e)&&parseBirth(e.birth).month===thisM).sort((a,b)=>parseBirth(a.birth).day-parseBirth(b.birth).day);
   const nextMB=birthEmps.filter(e=>others(e)&&parseBirth(e.birth).month===nextM).sort((a,b)=>parseBirth(a.birth).day-parseBirth(b.birth).day);
-  const todB=thisMB.filter(e=>parseBirth(e.birth).day===todD);
-  const restB=thisMB.filter(e=>parseBirth(e.birth).day>todD);
-  const pastB=thisMB.filter(e=>parseBirth(e.birth).day<todD);
+  const todB=isCurMon?thisMB.filter(e=>parseBirth(e.birth).day===todD):[];
+  const restB=isCurMon?thisMB.filter(e=>parseBirth(e.birth).day>todD):thisMB;
+  const pastB=isCurMon?thisMB.filter(e=>parseBirth(e.birth).day<todD):[];
+  // pill só no mês atual
   const pill=document.getElementById('hdr-pill');
-  const meToday=ME&&ME.birth&&parseBirth(ME.birth).day===todD&&parseBirth(ME.birth).month===thisM;
-  if(todB.length||meToday){ const allTod=[...(meToday?[ME]:[]),...todB]; pill.textContent=allTod.length===1?`🎂 Hoje é aniversário de ${allTod[0].name.split(' ')[0]}!`:`🎂 ${allTod.length} colegas fazem aniversário hoje`; pill.hidden=false; } else { pill.hidden=true; }
+  const meToday=ME&&ME.birth&&parseBirth(ME.birth).day===todD&&parseBirth(ME.birth).month===TODAY.getMonth()+1&&TODAY.getFullYear()===calY;
+  if(isCurMon&&(todB.length||meToday)){ const allTod=[...(meToday?[ME]:[]),...todB]; pill.textContent=allTod.length===1?`🎂 Hoje é aniversário de ${allTod[0].name.split(' ')[0]}!`:`🎂 ${allTod.length} colegas fazem aniversário hoje`; pill.hidden=false; } else { pill.hidden=true; }
   if(todB.length){ html+=`<div class="sec-label">🎉 Hoje — colegas</div>`; html+=todB.map(e=>bItem(e,true)).join(''); if(restB.length||pastB.length) html+='<div class="divider"></div>'; }
-  if(restB.length){ html+=`<div class="sec-label">Este mês — ${MONTHS[thisM-1]}</div>`; html+=restB.map(e=>bItem(e,false)).join(''); }
+  if(restB.length){ html+=`<div class="sec-label">${isCurMon?'Este mês — ':''}${MONTHS[thisM-1]}</div>`; html+=restB.map(e=>bItem(e,false)).join(''); }
   else if(!todB.length&&thisMB.length){ html+=`<div class="sec-label">${MONTHS[thisM-1]}</div>`; html+=thisMB.map(e=>bItem(e,false)).join(''); }
-  else if(!todB.length&&!thisMB.length&&!ME) html+='<div class="empty">Nenhum aniversário este mês</div>';
+  else if(!todB.length&&!thisMB.length) html+=`<div class="empty">Nenhum aniversário em ${MONTHS[thisM-1]}</div>`;
   if(pastB.length){ if(restB.length||todB.length) html+='<div class="divider"></div>'; html+=`<div class="sec-label" style="opacity:.7">Já comemoramos — ${MONTHS[thisM-1]}</div>`; html+=pastB.map(e=>bItem(e,false)).join(''); }
   if(nextMB.length){ html+='<div class="divider"></div>'; html+=`<div class="sec-label">Próximo — ${MONTHS[nextM-1]}</div>`; nextMB.slice(0,4).forEach(e=>html+=bItem(e,false)); if(nextMB.length>4) html+=`<div class="empty" style="padding:8px 20px">+${nextMB.length-4} mais em ${MONTHS[nextM-1]}</div>`; }
   panel.innerHTML=html;
@@ -2244,8 +2281,8 @@ document.querySelectorAll('.sub-btn').forEach(btn=>{
 });
 
 // ── CALENDAR NAV ─────────────────────────────────────────────────────────
-document.getElementById('cal-prev').addEventListener('click',()=>{ calM--; if(calM<1){calM=12;calY--;} renderCalendar(); renderEvents(); });
-document.getElementById('cal-next').addEventListener('click',()=>{ calM++; if(calM>12){calM=1;calY++;} renderCalendar(); renderEvents(); });
+document.getElementById('cal-prev').addEventListener('click',()=>{ calM--; if(calM<1){calM=12;calY--;} renderCalendar(); renderEvents(); renderBirthdays(); });
+document.getElementById('cal-next').addEventListener('click',()=>{ calM++; if(calM>12){calM=1;calY++;} renderCalendar(); renderEvents(); renderBirthdays(); });
 
 // ── INIT ──────────────────────────────────────────────────────────────────
 loadProfile();
