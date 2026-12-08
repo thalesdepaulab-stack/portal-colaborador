@@ -937,7 +937,7 @@ const PROFILE_DATA = {
 };
 
 // Organograma hierárquico (mesma estrutura do GGC+ Dashboard)
-const _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabiana Montenegro M. de Alcantara',c:'CEO',a:'exec',ch:[
+let _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabiana Montenegro M. de Alcantara',c:'CEO',a:'exec',ch:[
   {id:'p2',n:'Roberto Luiz Letiere de Moraes',c:'Diretor de Operações e Tecnologia',a:'ops',dir:true,ch:[
     {id:'p6',n:'Vaga',c:'Gerente de Operações',a:'ops',ch:[
       {id:'p7',n:'Flávio José Gomes de Andrade',c:'Coordenador de Treinamento',a:'ops',ch:[
@@ -1281,6 +1281,12 @@ function _listenVagaOv(){
     _renderOrgTree();
   },err=>console.warn('vaga_overrides listen:',err));
 }
+function _listenOrgTree(){
+  if(!DB)return;
+  DB.collection('orgChart').doc('tree').onSnapshot(snap=>{
+    if(snap.exists&&snap.data().tree){_OR_BASE=snap.data().tree;_renderOrgTree();}
+  },err=>console.warn('orgChart listen:',err));
+}
 function _setVagaOvSync(n,c){
   _setVagaOv(n,c);
   if(!DB)return;
@@ -1315,6 +1321,7 @@ async function initDb(){
     DB = firebase.firestore();
     isAdmin = _isGestor(ME);
     _listenVagaOv();
+    _listenOrgTree();
   } catch(e){ DB=null; console.error('Firebase init:',e); }
 }
 
