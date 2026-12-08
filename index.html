@@ -1335,9 +1335,7 @@ async function sendAbsenceEmail(absence){
     const p2=n=>String(n).padStart(2,'0');
     const fmtDate=s=>{ const [y,m,d]=s.split('-'); return `${p2(d)}/${p2(m)}/${y}`; };
     const days=daysBetween(absence.startDate,absence.endDate);
-    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
-      to_email:managerEmail,
-      to_name:managerName,
+    const absParams={
       employee_name:absence.employeeName,
       employee_dept:absence.dept,
       absence_type:(ABS_TYPES[absence.type]||{label:absence.type}).label,
@@ -1346,7 +1344,9 @@ async function sendAbsenceEmail(absence){
       days:days+' dia'+(days>1?'s':''),
       reason:absence.reason||'Não informado',
       portal_url:'https://portal-colaborador-sage.vercel.app'
-    });
+    };
+    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:managerEmail,to_name:managerName},absParams));
+    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:'ggc@grupoimpettus.com.br',to_name:'RH GGC'},absParams));
   }catch(e){ console.warn('EmailJS erro:',e); }
 }
 
