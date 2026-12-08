@@ -1335,6 +1335,7 @@ async function sendAbsenceEmail(absence){
     const p2=n=>String(n).padStart(2,'0');
     const fmtDate=s=>{ const [y,m,d]=s.split('-'); return `${p2(d)}/${p2(m)}/${y}`; };
     const days=daysBetween(absence.startDate,absence.endDate);
+    const BASE='https://portal-colaborador-sage.vercel.app';
     const absParams={
       employee_name:absence.employeeName,
       employee_dept:absence.dept,
@@ -1343,7 +1344,9 @@ async function sendAbsenceEmail(absence){
       end_date:fmtDate(absence.endDate),
       days:days+' dia'+(days>1?'s':''),
       reason:absence.reason||'Não informado',
-      portal_url:'https://portal-colaborador-sage.vercel.app'
+      portal_url:BASE,
+      approve_url:BASE+'?absId='+absence.id+'&tok='+absence.approvalToken+'&act=aprovado',
+      reject_url:BASE+'?absId='+absence.id+'&tok='+absence.approvalToken+'&act=reprovado'
     };
     await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:managerEmail,to_name:managerName},absParams));
     await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,Object.assign({to_email:'ggc@grupoimpettus.com.br',to_name:'GGC'},absParams));
@@ -1601,12 +1604,13 @@ async function submitAbsence(){
   if(s>e)[s,e]=[e,s];
   try{
     const id=crypto.randomUUID();
+    const approvalToken=crypto.randomUUID();
     const isPartial=(document.getElementById('abs-partial-check')||{checked:false}).checked;
     const startTime=isPartial?(document.getElementById('abs-time-start')||{value:'08:00'}).value:null;
     const endTime=isPartial?(document.getElementById('abs-time-end')||{value:'12:00'}).value:null;
     const totalHours=isPartial&&startTime&&endTime?calcHours(startTime,endTime):null;
     const absData={
-      id,employeeName:ME.name,dept:ME.dept,
+      id,approvalToken,employeeName:ME.name,dept:ME.dept,
       employeeEmail:(PROFILE_DATA[ME.name]||{}).email||generateEmail(ME.name),
       type:document.getElementById('abs-type').value,
       startDate:s,endDate:e,
@@ -2372,10 +2376,55 @@ renderOrganograma();
 renderMinhaEquipe();
 renderTodos();
 renderMeuPerfil();
-initDb().then(()=>{
+async function _handleApprovalLink(absId,tok,act){
+  const ov=document.getElementById('approvalOverlay');
+  const icon=document.getElementById('approvalIcon');
+  const msg=document.getElementById('approvalMsg');
+  const sub=document.getElementById('approvalSubMsg');
+  if(ov) ov.style.display='flex';
+  try{
+    if(!DB){msg.textContent='Serviço indisponível. Tente novamente em instantes.';return;}
+    const snap=await DB.collection('ausencias').doc(absId).get();
+    if(!snap.exists){if(icon)icon.textContent='⚠️';msg.textContent='Ausência não encontrada.';return;}
+    const d=snap.data();
+    if(d.approvalToken!==tok){if(icon)icon.textContent='⚠️';msg.textContent='Link inválido ou já utilizado.';return;}
+    if(d.status!=='pendente'){
+      if(icon)icon.textContent='ℹ️';
+      msg.innerHTML='Esta ausência já foi <strong>'+(d.status==='aprovado'?'aprovada':'reprovada')+'</strong> anteriormente.';
+      return;
+    }
+    await DB.collection('ausencias').doc(absId).update({status:act});
+    sendApprovalEmail({employeeName:d.employeeName,dept:d.dept,type:d.type,startDate:d.startDate,endDate:d.endDate,totalHours:d.totalHours||null,startTime:d.startTime||null,endTime:d.endTime||null,reason:d.reason},act);
+    if(icon)icon.textContent=act==='aprovado'?'✅':'❌';
+    msg.innerHTML=(act==='aprovado'?'Ausência de ':'Ausência de ')+'<strong>'+(d.employeeName||'')+'</strong> '+(act==='aprovado'?'aprovada ✓':'reprovada ✗')+'.';
+    if(sub)sub.textContent='O colaborador será notificado por email.';
+    history.replaceState({},'',location.pathname);
+  }catch(e){
+    console.error(e);
+    if(icon)icon.textContent='⚠️';
+    msg.textContent='Erro ao processar. Tente novamente.';
+  }
+}
+
+initDb().then(async ()=>{
+  const p=new URLSearchParams(location.search);
+  const absId=p.get('absId'),tok=p.get('tok'),act=p.get('act');
+  if(absId&&tok&&(act==='aprovado'||act==='reprovado')){
+    await _handleApprovalLink(absId,tok,act);
+    return;
+  }
   if(document.getElementById('tab-ausencias')&&!document.getElementById('tab-ausencias').hidden) renderAbsences();
 });
 </script>
+
+<div id="approvalOverlay" style="display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.72);align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:16px;padding:36px 28px;max-width:360px;width:90%;text-align:center;box-shadow:0 12px 48px rgba(0,0,0,.35)">
+    <div id="approvalIcon" style="font-size:52px;margin-bottom:14px">⏳</div>
+    <div id="approvalMsg" style="font-size:17px;font-weight:700;color:#1a1a18;margin-bottom:8px;line-height:1.4">Processando…</div>
+    <div id="approvalSubMsg" style="font-size:13px;color:#6b6b66;margin-bottom:22px"></div>
+    <button onclick="document.getElementById('approvalOverlay').style.display='none'" style="padding:10px 28px;background:#ed6d28;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Fechar</button>
+  </div>
+</div>
 
 <div id="orgDemitModal" style="display:none;position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);align-items:center;justify-content:center">
   <div style="background:var(--surface);border-radius:12px;padding:24px 20px;max-width:300px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.25)">
