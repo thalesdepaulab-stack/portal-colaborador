@@ -613,10 +613,6 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         Meu Perfil
       </button>
-      <button class="tab-btn" data-tab="documentos" id="tab-btn-documentos" hidden>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Documentos
-      </button>
     </nav>
     <div class="sb-footer">
       <div id="hdr-info"></div>
@@ -710,53 +706,6 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;col
       <div class="prf-sub-panel" id="prf-sub-contratos" hidden></div>
     </div>
 
-    <!-- Tab: Documentos -->
-    <div class="tab-panel" id="tab-documentos" hidden>
-      <div class="doc-wrap">
-        <div class="doc-coming-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Integração com banco de dados em breve
-        </div>
-        <div class="doc-section-title">Pastas pessoais</div>
-        <div class="doc-grid">
-          <div class="doc-folder">
-            <div class="doc-folder-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="doc-folder-name">Ausências</div>
-            <div class="doc-folder-count">0 arquivo</div>
-          </div>
-          <div class="doc-folder">
-            <div class="doc-folder-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="doc-folder-name">Contrato</div>
-            <div class="doc-folder-count">0 arquivo</div>
-          </div>
-          <div class="doc-folder">
-            <div class="doc-folder-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="doc-folder-name">Distratos e Rescisões</div>
-            <div class="doc-folder-count">0 arquivo</div>
-          </div>
-          <div class="doc-folder">
-            <div class="doc-folder-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="doc-folder-name">Folha de Pagamento</div>
-            <div class="doc-folder-count">0 arquivo</div>
-          </div>
-          <div class="doc-folder">
-            <div class="doc-folder-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="doc-folder-name">IDs</div>
-            <div class="doc-folder-count">0 arquivo</div>
-          </div>
-          <div class="doc-folder">
-            <div class="doc-folder-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="doc-folder-name">Arquivos de Candidatura</div>
-            <div class="doc-folder-count">0 arquivo</div>
-          </div>
-        </div>
-        <div class="doc-empty">
-          <div class="doc-empty-ic">📄</div>
-          <div class="doc-empty-title">Nenhum documento disponível</div>
-          <div class="doc-empty-sub">Os documentos estarão disponíveis quando a integração com o banco de dados for ativada.</div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Right: birthdays -->
@@ -804,10 +753,11 @@ let EMPLOYEES = [
   {name:"Fabiana Montenegro M. de Alcantara",   dept:"Executiva",  birth:"10/10", cargo:"CEO"},
   // Operações & Tecnologia
   {name:"Roberto Luiz Letiere de Moraes",       dept:"Operações",  birth:"12/11", cargo:"Diretor de Operações e Tecnologia"},
-  {name:"Flávio Ferreira Costa",                dept:"Operações",  birth:"15/04", cargo:"Gerente de Supply"},
-  {name:"Gustavo Leite Passos",                 dept:"Operações",  birth:"31/08", cargo:"Analista de Supply"},
+  {name:"Flávio Ferreira Costa",                dept:"Expansão",   birth:"15/04", cargo:"Gerente de Supply"},
+  {name:"Gustavo Leite Passos",                 dept:"Expansão",   birth:"31/08", cargo:"Analista de Supply"},
+  {name:"Thiago Santiago Silva",                 dept:"Operações",  birth:null,    cargo:"Gerente de Operações"},
   {name:"Flávio José Gomes de Andrade",         dept:"Operações",  birth:"09/02", cargo:"Coordenador de Treinamento"},
-  {name:"Washington Ribeiro de Jesus",          dept:"Operações",  birth:"07/01", cargo:"Consultor de Campo e Negócios"},
+  {name:"Washington de Jesus Ribeiro",          dept:"Operações",  birth:"07/01", cargo:"Consultor de Campo e Negócios"},
   {name:"Carlos Alexandre de Oliveira Mattos",  dept:"Operações",  birth:"05/11",    cargo:"Consultor de Treinamento"},
   {name:"Adolfo Miranda Abrantes",              dept:"Operações",  birth:"14/03", cargo:"Consultor de Treinamento"},
   {name:"Walace do Nascimento Santos",          dept:"Operações",  birth:"29/07", cargo:"Consultor de Treinamento"},
@@ -817,10 +767,11 @@ let EMPLOYEES = [
   {name:"Aline Fernandes Tinoco",               dept:"Operações",  birth:"12/07",    cargo:"Atendente"},
   {name:"Ana Cristina Oliveira Rodrigues",      dept:"Operações",  birth:"04/08", cargo:"Atendente"},
   {name:"Jaciara Conceição dos Santos",         dept:"Operações",  birth:"20/03",    cargo:"Atendente"},
-  {name:"Letícia Araújo da Silva",              dept:"Operações",  birth:"31/07", cargo:"Consultora de Campo e Negócios"},
+  {name:"Flávia Pereira de Lima",               dept:"Operações",  birth:null,    cargo:"Consultor de Campo e Negócios"},
+  {name:"Letícia Araújo da Silva",              dept:"Operações",  birth:"31/07", cargo:"Consultor de Campo e Negócios"},
   {name:"André Luiz Peixoto João",              dept:"Operações",  birth:"29/04",    cargo:"Consultor de Campo e Negócios"},
   {name:"Samuel dos Santos Guilherme",          dept:"Operações",  birth:null,    cargo:"Consultor de Campo e Negócios"},
-  {name:"Thaís Telles",                         dept:"Operações",  birth:"27/12",    cargo:"Consultora de Campo e Negócios"},
+  {name:"Thaís Telles",                         dept:"Operações",  birth:"27/12",    cargo:"Consultor de Campo e Negócios"},
   {name:"Jonathan de Almeida Alvarenga",        dept:"Operações",  birth:"04/03",    cargo:"Especialista de TI"},
   {name:"Douglas Gomes Rocha",                  dept:"Operações",  birth:"28/01",    cargo:"Consultor de TI"},
   {name:"Robertson Moura Romano",               dept:"Operações",  birth:"09/12", cargo:"Gerente de BI"},
@@ -833,38 +784,38 @@ let EMPLOYEES = [
   {name:"Emanuelly Rilary Souza Soares",        dept:"Operações",  birth:"28/08",    cargo:"Analista de P&D"},
   {name:"Luiz Felipe Ritter",                   dept:"Operações",  birth:"31/01",    cargo:"Consultor de Treinamento"},
   // Marketing
-  {name:"Eliane Silva de Oliveira Santos",      dept:"Marketing",  birth:"17/11",    cargo:"Diretora de Marketing"},
+  {name:"Eliane Silva de Oliveira Santos",      dept:"Marketing",  birth:"17/11",    cargo:"Diretor de Marketing"},
   {name:"Alan Dias Limão",                      dept:"Marketing",  birth:"23/10",    cargo:"Gerente de Marketing"},
   {name:"Adonai Santos",                        dept:"Marketing",  birth:"23/01",    cargo:"Coordenador de Trade"},
-  {name:"Willian de Sousa Sobrinho",            dept:"Marketing",  birth:"11/08",    cargo:"Designer Sênior"},
+  {name:"Willian de Sousa Sobrinho",            dept:"Marketing",  birth:"11/08",    cargo:"Designer Senior"},
   {name:"Alexandre Gomes da Silva",             dept:"Marketing",  birth:"18/11",    cargo:"Designer"},
   {name:"Carolina Ferreira Raposo",             dept:"Marketing",  birth:"10/05",    cargo:"Especialista de Marketing"},
   {name:"Caio Wilbert Marreiros Benites",       dept:"Marketing",  birth:"16/01", cargo:"Designer"},
   {name:"Eric Natan Balbino de Araujo",          dept:"Marketing",  birth:"19/12", cargo:"Especialista de Marketing"},
   {name:"Luan de Jesus Scanferla Sa",            dept:"Marketing",  birth:"03/03",    cargo:"Especialista de Marketing"},
-  {name:"Fernando Gabriel Silva do Nascimento", dept:"Marketing",  birth:null,    cargo:"Social Media"},
+
   {name:"Gabriela Prado",                        dept:"Marketing",  birth:"26/06",    cargo:"Especialista de Marketing"},
   {name:"Giuliana Camille Pitta Montellano",    dept:"Marketing",  birth:"14/06",    cargo:"Assistente de Conteúdo"},
   {name:"Daniel Reich Falbo",                   dept:"Marketing",  birth:"13/03",    cargo:"Social Media"},
   {name:"Leonardo José Tavares Lino",           dept:"Marketing",  birth:"23/12", cargo:"Especialista de Marketing Senior"},
   {name:"Lucas da Silva Rodrigues Pinho",       dept:"Marketing",  birth:"28/01",    cargo:"Coordenador de Performance"},
   // Comercial
-  {name:"Caroline Souza Machado",               dept:"Comercial",  birth:"07/02", cargo:"Diretora Comercial"},
+  {name:"Caroline Souza Machado",               dept:"Comercial",  birth:"07/02", cargo:"Diretor Comercial"},
   // GGC
   {name:"Bianca Castro da Rocha",               dept:"GGC",        birth:"30/01", cargo:"Analista de Gente, Gestão e Cultura"},
   {name:"Thales Antonio de Paula Brito",        dept:"GGC",        birth:"01/02", cargo:"Estagiário de Gente, Gestão & Cultura"},
   // Expansão
-  {name:"Arianne Silva Oliveira Bastos",        dept:"Expansão",   birth:"11/03", cargo:"Diretora de Expansão e Novos Negócios"},
+  {name:"Arianne Bastos",                       dept:"Expansão",   birth:"11/03", cargo:"Diretor de Expansão e Novos Negócios"},
   {name:"Lizia Maia de Souza",                  dept:"Expansão",   birth:"05/06", cargo:"Assistente de Expansão"},
   // Financeiro
   {name:"David Alves da Silva",                 dept:"Financeiro", birth:"13/05", cargo:"Gerente Financeiro"},
-  {name:"Bénédicte Bironke Oloude",             dept:"Financeiro", birth:"25/09",    cargo:"Coordenadora Financeira"},
+  {name:"Bénédicte Bironke Oloude",             dept:"Financeiro", birth:"25/09",    cargo:"Coordenador Financeiro"},
   {name:"Gabriel Schmidt",                      dept:"Financeiro", birth:"21/01",    cargo:"Analista Financeiro"},
   {name:"Yhuri Henrique dos Santos Fernandes",  dept:"Financeiro", birth:"07/10",    cargo:"Analista Financeiro"},
   {name:"Maithe Pacheco Soares",                dept:"Financeiro", birth:"04/12", cargo:"Analista Financeiro"},
   // Gerências diretas à CEO
   {name:"Renata Braz Garritano",                dept:"Executiva",  birth:"14/02",    cargo:"Gerente de PMO"},
-  {name:"Aline Perdigão das Neves Ferreira",    dept:"Executiva",  birth:"27/01", cargo:"Gerente Administrativo - Carioca Foods"},
+  {name:"Aline Perdigão das Neves Ferreira",    dept:"Executiva",  birth:"27/01", cargo:"Gerente Administrativo"},
   {name:"Guilherme Kiyoshi Kobayashi",          dept:"Executiva",  birth:"02/01",    cargo:"Consultor de Qualidade"},
   {name:"Márcia Reis de Oliveira",              dept:"Executiva",  birth:"30/04",    cargo:"Recepcionista/Secretária"},
 ];
@@ -879,7 +830,7 @@ const PROFILE_DATA = {
   "Aline Perdigão das Neves Ferreira":{"email":"aline.ferreira@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"14/03/2025","data_fim":null,"salario":"R$ 9.500,00 mensais","cpf":"059.857.517-08","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Ana Cristina Oliveira Rodrigues":{"email":"ana.rodrigues@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"05/01/2026","data_fim":"05/01/2027","salario":"R$ 1.800,00 mensais","cpf":"174.595.947-50","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "André Luiz Peixoto João":{"email":"andre.joao@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"16/07/2026","data_fim":"16/07/2027","salario":"R$ 5.000,00 mensais","cpf":"024.393.357-62","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
-  "Arianne Silva Oliveira Bastos":{"email":"arianne.bastos@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":null,"data_fim":null,"salario":"R$ 5.000,00 mensais","cpf":"095.112.067-02","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
+  "Arianne Bastos":{"email":"arianne.bastos@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":null,"data_fim":null,"salario":"R$ 5.000,00 mensais","cpf":"095.112.067-02","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Bénédicte Bironke Oloude":{"email":"benedicte@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"01/06/2022","data_fim":"01/07/2027","salario":"R$ 5.512,50 mensais","cpf":"061.436.147-84","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Bianca Castro da Rocha":{"email":"bianca.castro@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"01/06/2022","data_fim":"01/06/2027","salario":"R$ 4.725,00 mensais","cpf":"134.987.987-82","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Bruno César dos Santos":{"email":"bruno.santos@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"21/01/2026","data_fim":"21/01/2027","salario":"R$ 3.000,00 mensais","cpf":"143.133.777-35","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
@@ -927,7 +878,7 @@ const PROFILE_DATA = {
   "Thales Antonio de Paula Brito":{"email":"thales.brito@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"09/06/2026","data_fim":"09/12/2026","salario":"R$ 1.200,00 mensais","cpf":"131.789.477-44","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Thiago Santiago Silva":{"email":"thiago.santiago@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"05/01/2026","data_fim":"05/01/2027","salario":"R$ 9.000,00 mensais","cpf":"089.437.137-11","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Walace do Nascimento Santos":{"email":"walace.santos@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"06/05/2024","data_fim":"06/05/2027","salario":"R$ 4.200,00 mensais","cpf":"107.362.607-57","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
-  "Washington Ribeiro de Jesus":{"email":"washington.ribeiro@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"17/07/2024","data_fim":"17/07/2027","salario":"R$ 5.788,13 mensais","cpf":"131.309.927-90","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
+  "Washington de Jesus Ribeiro":{"email":"washington.ribeiro@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"17/07/2024","data_fim":"17/07/2027","salario":"R$ 5.788,13 mensais","cpf":"131.309.927-90","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Willian de Sousa Sobrinho":{"email":"willian@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"04/01/2019","data_fim":"13/07/2027","salario":"R$ 6.615,00 mensais","cpf":"230.850.078-65","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
   "Yhuri Henrique dos Santos Fernandes":{"email":"yhuri.santos@grupoimpettus.com.br","entidade":"Grupo Impettus","tipo_contrato":"PJ – Prestação de Serviços","data_inicio":"07/05/2025","data_fim":null,"salario":"R$ 3.300,00 mensais","cpf":"169.098.537-25","dias_trabalho":"Segunda a Sexta","feriados":"Tempo não laboral"},
 };
@@ -935,7 +886,7 @@ const PROFILE_DATA = {
 // Organograma hierárquico (mesma estrutura do GGC+ Dashboard)
 let _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabiana Montenegro M. de Alcantara',c:'CEO',a:'exec',ch:[
   {id:'p2',n:'Roberto Luiz Letiere de Moraes',c:'Diretor de Operações e Tecnologia',a:'ops',dir:true,ch:[
-    {id:'p6',n:'Vaga',c:'Gerente de Operações',a:'ops',ch:[
+    {id:'p6',n:'Thiago Santiago Silva',c:'Gerente de Operações',a:'ops',ch:[
       {id:'p7',n:'Flávio José Gomes de Andrade',c:'Coordenador de Treinamento',a:'ops',ch:[
         {id:'p9',n:'Carlos Alexandre de Oliveira Mattos',c:'Consultor de Treinamento',a:'ops'},
         {id:'p10',n:'Adolfo Miranda Abrantes',c:'Consultor de Treinamento',a:'ops'},
@@ -943,10 +894,11 @@ let _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabian
         {id:'p13',n:'Ronald Luiz de Souza',c:'Consultor de Treinamento',a:'ops'},
         {id:'p14',n:'Bruno César dos Santos',c:'Consultor de Treinamento',a:'ops'},
         {id:'p60',n:'Luiz Felipe Ritter',c:'Consultor de Treinamento',a:'ops'}]},
-      {id:'p8',n:'Washington Ribeiro de Jesus',c:'Consultor de Campo e Negócios',a:'ops'},
+      {id:'p8',n:'Washington de Jesus Ribeiro',c:'Consultor de Campo e Negócios',a:'ops'},
       {id:'p29',n:'André Luiz Peixoto João',c:'Consultor de Campo e Negócios',a:'ops'},
       {id:'p61',n:'Samuel dos Santos Guilherme',c:'Consultor de Campo e Negócios',a:'ops'},
-      {id:'p_e60',n:'Thaís Telles',c:'Consultora de Campo e Negócios',a:'ops'},
+      {id:'p_flavia',n:'Flávia Pereira de Lima',c:'Consultor de Campo e Negócios',a:'ops'},
+      {id:'p_e60',n:'Thaís Telles',c:'Consultor de Campo e Negócios',a:'ops'},
       ]},
     {id:'p25',n:'Jonathan de Almeida Alvarenga',c:'Especialista de TI',a:'ops',ch:[
       {id:'p26',n:'Douglas Gomes Rocha',c:'Consultor de TI',a:'ops'}]},
@@ -962,10 +914,10 @@ let _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabian
       {id:'p22',n:'Gabriela Olivia Moncada Geraldo',c:'Analista de Projetos',a:'ops'}]},
     {id:'p18',n:'Maurício Boucas Velloso Case',c:'Gerente de P&D',a:'ops',ch:[
       {id:'p19',n:'Emanuelly Rilary Souza Soares',c:'Analista de P&D',a:'ops'}]}]},
-  {id:'p30',n:'Eliane Silva de Oliveira Santos',c:'Diretora de Marketing',a:'mkt',dir:true,ch:[
+  {id:'p30',n:'Eliane Silva de Oliveira Santos',c:'Diretor de Marketing',a:'mkt',dir:true,ch:[
     {id:'p31',n:'Alan Dias Limão',c:'Gerente de Marketing',a:'mkt',ch:[
       {id:'p32',n:'Adonai Santos',c:'Coordenador de Trade',a:'mkt'},
-      {id:'p33',n:'Willian de Sousa Sobrinho',c:'Designer Sênior',a:'mkt'},
+      {id:'p33',n:'Willian de Sousa Sobrinho',c:'Designer Senior',a:'mkt'},
       {id:'p34',n:'Alexandre Gomes da Silva',c:'Designer',a:'mkt'},
       {id:'p35',n:'Carolina Ferreira Raposo',c:'Especialista de Marketing',a:'mkt'},
       {id:'p36',n:'Caio Wilbert Marreiros Benites',c:'Designer',a:'mkt'},
@@ -975,27 +927,27 @@ let _OR_BASE={id:'p0',n:'Leandro',c:'Presidente',a:'exec',ch:[{id:'p1',n:'Fabian
       {id:'p64',n:'Eric Natan Balbino de Araujo',c:'Especialista de Marketing',a:'mkt'},
       {id:'p65',n:'Luan de Jesus Scanferla Sa',c:'Especialista de Marketing',a:'mkt'},
       {id:'p66',n:'Gabriela Prado',c:'Especialista de Marketing',a:'mkt'},
-      {id:'p67',n:'Fernando Gabriel Silva do Nascimento',c:'Social Media',a:'mkt'},
+
       {id:'p58',n:'Lucas da Silva Rodrigues Pinho',c:'Coordenador de Performance',a:'mkt'}]}]},
-  {id:'p42',n:'Caroline Souza Machado',c:'Diretora Comercial',a:'com',dir:true},
+  {id:'p42',n:'Caroline Souza Machado',c:'Diretor Comercial',a:'com',dir:true},
   {id:'p63',n:'Vaga',c:'Gerente de GGC',a:'gcg',ch:[
     {id:'p52',n:'Bianca Castro da Rocha',c:'Analista de Gente, Gestão e Cultura',a:'gcg',ch:[
       {id:'p53',n:'Thales Antonio de Paula Brito',c:'Estagiário de Gente, Gestão & Cultura',a:'gcg'}]}]},
-  {id:'p43',n:'Arianne Silva Oliveira Bastos',c:'Diretora de Expansão e Novos Negócios',a:'exp',dir:true,ch:[
+  {id:'p43',n:'Arianne Bastos',c:'Diretor de Expansão e Novos Negócios',a:'exp',dir:true,ch:[
     {id:'p62',n:'Vaga',c:'Gerente de Expansão',a:'exp',ch:[
       {id:'p44',n:'Lizia Maia de Souza',c:'Assistente de Expansão',a:'exp'}]},
-    {id:'p23',n:'Flávio Ferreira Costa',c:'Gerente de Supply',a:'ops',ch:[
-      {id:'p24',n:'Gustavo Leite Passos',c:'Analista de Supply',a:'ops'}]}]},
+    {id:'p23',n:'Flávio Ferreira Costa',c:'Gerente de Supply',a:'exp',ch:[
+      {id:'p24',n:'Gustavo Leite Passos',c:'Analista de Supply',a:'exp'}]}]},
   {id:'p_fab_direct',n:'Gerências Diretas',c:'à CEO',a:'exec',ghost:true,ch:[
     {id:'p45',n:'David Alves da Silva',c:'Gerente Financeiro',a:'fin',ch:[
-      {id:'p46',n:'Bénédicte Bironke Oloude',c:'Coordenadora Financeira',a:'fin',ch:[
+      {id:'p46',n:'Bénédicte Bironke Oloude',c:'Coordenador Financeiro',a:'fin',ch:[
         {id:'p47',n:'Gabriel Schmidt',c:'Analista Financeiro',a:'fin'},
         {id:'p49',n:'Yhuri Henrique dos Santos Fernandes',c:'Analista Financeiro',a:'fin'},
         {id:'p50',n:'Maithe Pacheco Soares',c:'Analista Financeiro',a:'fin'}]}]},
     {id:'p57',n:'Renata Braz Garritano',c:'Gerente de PMO',a:'exec'},
-    {id:'p54',n:'Aline Perdigão das Neves Ferreira',c:'Gerente Administrativo - Carioca Foods',a:'exec',ch:[
+    {id:'p54',n:'Aline Perdigão das Neves Ferreira',c:'Gerente Administrativo',a:'exec',ch:[
       {id:'p55',n:'Guilherme Kiyoshi Kobayashi',c:'Consultor de Qualidade',a:'exec'},
-      {id:'p28',n:'Letícia Araújo da Silva',c:'Consultora de Campo e Negócios',a:'exec'}]},
+      {id:'p28',n:'Letícia Araújo da Silva',c:'Consultor de Campo e Negócios',a:'ops'}]},
     {id:'p56',n:'Márcia Reis de Oliveira',c:'Recepcionista/Secretária',a:'exec'}]}
 ]}]};
 
@@ -2274,7 +2226,7 @@ function setupModal(){
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.tab-panel').forEach(p=>p.hidden=true);
     document.getElementById('tab-btn-meu-perfil').hidden=true;
-    document.getElementById('tab-btn-documentos').hidden=true;
+
     document.getElementById('sb-sep-me').hidden=true;
     document.querySelector('.tab-btn[data-tab="inicio"]').classList.add('active');
     document.getElementById('tab-inicio').hidden=false;
@@ -2317,7 +2269,7 @@ function showToast(msg){
 })();
 
 // ── TAB NAV ───────────────────────────────────────────────────────────────
-const _TAB_TITLES={'inicio':'Início','calendario':'Calendário','ausencias':'Ausências','organizacao':'Organização','meu-perfil':'Meu Perfil','documentos':'Documentos'};
+const _TAB_TITLES={'inicio':'Início','calendario':'Calendário','ausencias':'Ausências','organizacao':'Organização','meu-perfil':'Meu Perfil'};
 function _switchTab(tabId){
   const nextPanel=document.getElementById('tab-'+tabId);
   if(!nextPanel) return;
